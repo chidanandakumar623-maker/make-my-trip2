@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MakeMyTrip - #1 Travel Site</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Lato',sans-serif;background:#e8e8e8;min-height:100vh;}
+ 
+   .
+     
+/* ════ HEADER ════ */
+header{background:#fff;border-bottom:1px solid #e0e0e0;padding:0 24px;position:sticky;top:0;z-index:200;box-shadow:0 2px 6px rgba(0,0,0,.07);}
+.hdr{display:flex;align-items:center;height:60px;gap:0;}
+
+/* Logo */
+.logo{font-size:20px;font-weight:900;letter-spacing:-0.5px;color:#1a1a1a;white-space:nowrap;flex-shrink:0;margin-right:32px;}
+.logo .my-box{display:inline-block;background:#e63946;color:#fff;font-style:italic;border-radius:3px;padding:1px 6px;margin:0 1px;}
+
+/* Header center nav */
+.hdr-nav{display:flex;align-items:center;gap:24px;flex:1;}
+.hdr-link{display:flex;align-items:center;gap:8px;text-decoration:none;color:#333;white-space:nowrap;padding:4px 0;}
+.hdr-link .ico{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;}
+.hdr-link .txt small{display:block;font-size:10px;color:#888;line-height:1.3;}
+.hdr-link .txt b{display:block;font-size:12px;font-weight:700;color:#222;line-height:1.3;}
+
+.mybiz{background:#003580;color:#fff;border-radius:5px;padding:5px 12px;display:flex;align-items:center;gap:8px;text-decoration:none;}
+.mybiz .biz-left{display:flex;align-items:center;gap:2px;}
+.mybiz .biz-icon{width:24px;height:24px;background:#e63946;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;color:#fff;}
+.mybiz .biz-word{font-size:16px;font-weight:900;color:#fff;letter-spacing:-0.5px;}
+.mybiz .biz-word span{color:#e63946;}
+.mybiz .biz-right small{display:block;font-size:9px;color:#91b4d0;letter-spacing:0.3px;}
+.mybiz .biz-right b{display:block;font-size:12px;font-weight:700;color:#fff;}
+
+/* Right side */
+.hdr-right{display:flex;align-items:center;gap:12px;margin-left:auto;flex-shrink:0;}
+.login-btn{background:#008cff;color:#fff;border:none;border-radius:4px;padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:6px;white-space:nowrap;font-family:'Lato',sans-serif;}
+.login-btn .lbadge{width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,0.25);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:900;}
+.lang-cur{font-size:11px;color:#444;padding-left:12px;border-left:1px solid #ddd;white-space:nowrap;}
+/* HERO SECTION */
+   
+/* ════ PAGE BG ════ */
+.page-bg{background:#e8e8e8;min-height:calc(100vh - 60px);padding:20px 16px 40px;}
+/* HERO SECTION */
+   
+/* ════ BOOKING OUTER ════ */
+.booking-outer{
+  position:relative;
+  max-width:1060px;
+  margin:0 auto;
+  padding-top:0;
+}
+
+/* ── Service Tabs — compact, floats OVER top of booking card ── */
+.svc-tabs{
+  display:flex;
+  align-items:center;
+  padding:4px 10px;
+  background:#f0f0f0;
+  border-radius:12px;
+  overflow-x:auto;
+  overflow-y:visible;
+  position:relative;
+  z-index:20;
+  box-shadow:0 4px 14px rgba(0,0,0,.16), 0 1px 4px rgba(0,0,0,.10);
+  margin-bottom:-20px;
+  gap:0px;
+  max-width:88%;
+  margin-left:auto;
+  margin-right:auto;
+}
+.svc-tabs::-webkit-scrollbar{height:0;}
+/* HERO SECTION */
+    
+/* compact tab */
+.svc-tab{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:6px 10px 5px;
+  cursor:pointer;
+  gap:3px;
+  flex-shrink:0;
+  min-width:75px;
+  border-radius:9px;
+  transition:background .15s;
+  position:relative;
+  border-bottom:none;
+  
+}
+.svc-tab:hover{background:rgba(255,255,255,0.75);}
+.svc-tab.active{background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.10);}
+
+.svc-tab .t-ico{
+  font-size:16px;
+  color:#555;
+  width:20px;
+  height:20px;
+  display:flex;align-items:center;justify-content:center;
+  text-align:center;
+}
+.svc-tab .t-lbl{
+  font-size:9.5px;
+  color:#444;
+  text-align:center;
+  line-height:1.25;
+  white-space:nowrap;
+  font-weight:500;
+}
+.svc-tab.active .t-ico{color:#008cff;}
+.svc-tab.active .t-lbl{color:#1a1a1a;font-weight:700;}
+
+/* "new" badge */
+.new-tag{
+  position:absolute;
+  top:1px; right:1px;
+  background:#e63946;
+  color:#fff;
+  font-size:5px;
+  font-weight:700;
+  padding:3px 6px;
+  border-radius:3px;
+  text-transform:uppercase;
+  letter-spacing:0.3px;
+}
+
+/* ════ BOOKING CARD — sits behind the floating tabs ════ */
+.booking-wrap{
+  background:#fff;
+  border:1px solid #e0e0e0;
+  border-radius:10px;
+  overflow:hidden;
+  box-shadow:0 4px 16px rgba(0,0,0,.10);
+  position:relative;
+  z-index:10;
+}
+
+/* ── Card Inner ── */
+.card-inner{padding:30px 24px 20px;}
+
+/* ── Myra row ── */
+.myra-row{display:flex;align-items:center;gap:14px;margin-bottom:14px;}
+.myra-lbl{font-size:16px;font-weight:700;color:#008cff;white-space:nowrap;flex-shrink:0;}
+.myra-lbl i{font-style:italic;}
+.myra-lbl sup{font-size:9px;font-weight:400;color:#777;background:#f0f0f0;padding:1px 4px;border-radius:2px;vertical-align:super;margin-left:2px;}
+.myra-bar{flex:1;display:flex;align-items:center;border-radius:28px;padding:2px 3px 2px 16px;position:relative;background:#fff;}
+.myra-bar::before{content:'';position:absolute;inset:0;border-radius:28px;padding:2px;background:linear-gradient(90deg,#f5c518 0%,#8dc63f 35%,#00b5cc 65%,#0073e6 100%);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:destination-out;mask-composite:exclude;pointer-events:none;}
+.myra-bar input{flex:1;border:none;outline:none;font-size:13px;font-style:italic;color:#555;background:transparent;font-family:'Lato',sans-serif;padding:9px 0;}
+.myra-bar input::placeholder{color:#999;}
+.myra-go{width:34px;height:34px;border-radius:50%;background:#555;color:#fff;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;}
+
+/* ── Trip type row ── */
+.trip-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
+.trip-radios{display:flex;gap:20px;}
+.trip-radios label{display:flex;align-items:center;gap:5px;font-size:13px;color:#444;cursor:pointer;}
+.trip-radios input[type=radio]{accent-color:#008cff;width:14px;height:14px;}
+.trip-radios label.sel{color:#008cff;font-weight:700;}
+.intl-txt{font-size:11px;color:#008cff;text-decoration:none;}
+
+/* ── Flight fields grid ── */
+.flt-fields{display:flex;border:1.5px solid #ddd;border-radius:6px;margin-bottom:14px;overflow:hidden;}
+.flt-cell{flex:1;padding:10px 14px;border-right:1px solid #ddd;cursor:pointer;position:relative;min-height:72px;display:flex;flex-direction:column;justify-content:center;}
+.flt-cell:last-child{border-right:none;}
+.flt-cell:hover{background:#fafcff;}
+.flt-cell.swap-cell{flex:0 0 44px;padding:0;display:flex;align-items:center;justify-content:center;background:#fff;}
+.fc-lbl{font-size:11px;color:#9b9b9b;margin-bottom:3px;display:flex;align-items:center;gap:4px;}
+.fc-lbl i{font-size:10px;}
+.fc-city{font-size:28px;font-weight:900;color:#1a1a1a;line-height:1;}
+.fc-code{font-size:11px;color:#777;margin-top:3px;}
+.fc-date{display:flex;align-items:baseline;gap:4px;}
+.fc-date .day-num{font-size:30px;font-weight:900;color:#1a1a1a;line-height:1;}
+.fc-date .month{font-size:18px;font-weight:700;color:#1a1a1a;}
+.fc-weekday{font-size:11px;color:#777;margin-top:3px;}
+.fc-pax{font-size:26px;font-weight:900;color:#1a1a1a;line-height:1;display:flex;align-items:center;gap:6px;}
+.fc-pax .pax-ico{font-size:14px;color:#555;}
+.fc-pax .pax-small{font-size:12px;color:#bbb;}
+.fc-cabin{font-size:15px;font-weight:700;color:#1a1a1a;line-height:1.3;}
+.return-x{position:absolute;top:6px;right:6px;width:16px;height:16px;border-radius:50%;background:#aaa;border:none;color:#fff;font-size:8px;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+
+/* swap button */
+.swap-btn{width:32px;height:32px;border-radius:50%;border:1.5px solid #ccc;background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#555;font-size:12px;transition:all .15s;}
+.swap-btn:hover{background:#008cff;color:#fff;border-color:#008cff;}
+
+/* dotted divider on from/to */
+.flt-cell.from-cell::after{content:'';position:absolute;right:-1px;top:50%;transform:translateY(-50%);height:40px;width:1px;border-right:1px dashed #bbb;z-index:1;}
+
+/* ── Special fares ── */
+.sf-row{display:flex;align-items:stretch;margin-bottom:12px;gap:0;}
+.sf-head{display:flex;flex-direction:column;justify-content:center;padding-right:16px;flex-shrink:0;}
+.sf-head span{font-size:10px;font-weight:900;color:#333;text-transform:uppercase;letter-spacing:0.3px;line-height:1.4;}
+.sf-items{display:flex;align-items:center;flex:1;flex-wrap:wrap;gap:6px;}
+.sf-item{padding:7px 14px;border:1px solid transparent;border-radius:4px;cursor:pointer;min-width:90px;}
+.sf-item.active{border:1.5px solid #008cff;}
+.sf-item .sfi-name{font-size:12px;font-weight:700;color:#444;white-space:nowrap;}
+.sf-item.active .sfi-name{color:#008cff;}
+.sf-item .sfi-sub{font-size:10px;color:#888;white-space:nowrap;}
+.sf-item .sfi-sub.green{color:#2e7d32;}
+.gst-new{display:inline-block;background:#2e7d32;color:#fff;font-size:7px;font-weight:700;padding:1px 3px;border-radius:2px;margin-left:3px;vertical-align:middle;}
+.sf-ask{margin-left:auto;font-size:12px;color:#008cff;font-weight:600;cursor:pointer;white-space:nowrap;padding:7px 0;flex-shrink:0;}
+
+/* ── Price drop ── */
+.pdrop-row{display:flex;align-items:center;gap:7px;margin-bottom:14px;font-size:12px;color:#444;}
+.pdrop-row input[type=checkbox]{width:13px;height:13px;accent-color:#008cff;}
+.pdrop-row a{color:#008cff;text-decoration:none;margin-left:4px;}
+
+/* ── Search btn ── */
+.search-wrap{display:flex;justify-content:center;padding-bottom:2px;}
+.search-btn{background:linear-gradient(90deg,#53b2fe,#065af3);color:#fff;border:none;border-radius:30px;padding:13px 80px;font-size:15px;font-weight:900;letter-spacing:1.5px;cursor:pointer;box-shadow:0 4px 16px rgba(6,90,243,.35);font-family:'Lato',sans-serif;transition:transform .15s;}
+.search-btn:hover{transform:translateY(-1px);}
+/* PAGE BACKGROUND */
+.page-bg{
+    background: linear-gradient(rgba(0, 0, 0, 0.25), rgba(193, 11, 11, 0.25)),
+              url('https://i.pinimg.com/736x/e0/df/33/e0df336a660c766f9a34209b44c42561.jpg');
+          
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: calc(100vh - 60px);
+    padding: 20px 16px 40px;
+}
+/* SEARCH BUTTON */
+    .search-btn-wrap { display: flex; justify-content: center; padding-bottom: 28px; }
+    .search-btn {
+      background: linear-gradient(90deg, #7253fe, #f3df06 , #ff00c3);
+      color: #fff; font-size: 18px; font-weight: 800;
+      border: none; border-radius: 30px;
+      padding: 14px 80px;
+      cursor: pointer; letter-spacing: 2px;
+      box-shadow: 0 4px 18px rgba(6,90,243,0.35);
+      transition: box-shadow 0.15s, transform 0.1s;
+    }
+    .search-btn:hover { box-shadow: 0 6px 28px rgba(6,90,243,0.5); transform: translateY(-1px); }
+
+    
+</style>
+</head>
+<body>
+
+<!-- ════════════ HEADER ════════════ -->
+<header>
+  <div class="hdr">
+    <!-- Logo -->
+    <div class="logo">make<span class="my-box">my</span>trip</div>
+
+    <!-- Center nav -->
+    <div class="hdr-nav">
+      <a href="#" class="hdr-link">
+        <div class="ico" style="background:#fff0ed;color:#e63946;"><i class="fa-solid fa-building"></i></div>
+        <div class="txt"><small>List Your Property</small><b>Grow your business!</b></div>
+      </a>
+
+      <a href="#" class="mybiz">
+        <div class="biz-left">
+          <div class="biz-icon">my</div>
+          <div class="biz-word"><span>B</span>iz</div>
+        </div>
+        <div class="biz-right">
+          <small>INTRODUCING</small><b>myBiz</b><small>Business Travel Solution</small>
+        </div>
+      </a>
+
+      <a href="#" class="hdr-link">
+        <div class="ico" style="background:#e8f0ff;color:#3b5bdb;"><i class="fa-regular fa-calendar-days"></i></div>
+        <div class="txt"><small>Manage your bookings</small><b>My Trips</b></div>
+      </a>
+
+      <a href="#" class="hdr-link">
+        <div class="ico" style="background:#fff0f0;color:#e63946;"><i class="fa-solid fa-heart"></i></div>
+        <div class="txt"><small>Save favourites</small><b>Wishlist</b></div>
+      </a>
+    </div>
+
+    <!-- Right -->
+    <div class="hdr-right">
+      <button class="login-btn">
+        <div class="lbadge">my</div>
+        Login or Create Account <i class="fa-solid fa-chevron-down" style="font-size:9px;"></i>
+      </button>
+      <div class="lang-cur">🇮🇳 INR | English <i class="fa-solid fa-chevron-down" style="font-size:9px;"></i></div>
+    </div>
+  </div>
+</header>
+
+<!-- ════════════ PAGE ════════════ -->
+<div class="page-bg">
+  <div class="booking-outer">
+
+    <!-- ── Service Tabs — floats above card ── -->
+    <div class="svc-tabs">
+      <div class="svc-tab active">
+        <div class="t-ico"><i class="fa-solid fa-plane"></i></div>
+        <span class="t-lbl">Flights</span>
+      </div>
+      <div class="svc-tab">
+        <div class="t-ico"><i class="fa-solid fa-hotel"></i></div>
+        <span class="t-lbl">Hotels</span>
+      </div>
+      <div class="svc-tab">
+        <div class="t-ico"><i class="fa-solid fa-house-chimney"></i></div>
+        <span class="t-lbl">Villas &amp;<br>Homestays</span>
+      </div>
+      <div class="svc-tab">
+        <div class="t-ico"><i class="fa-solid fa-umbrella-beach"></i></div>
+        <span class="t-lbl">Holiday<br>Packages</span>
+      </div>
+      <div class="svc-tab">
+        <div class="t-ico"><i class="fa-solid fa-train"></i></div>
+        <span class="t-lbl">Trains</span>
+      </div>
+      <div class="svc-tab">
+        <div class="t-ico"><i class="fa-solid fa-bus"></i></div>
+        <span class="t-lbl">Buses</span>
+      </div>
+      <div class="svc-tab">
+        <div class="t-ico"><i class="fa-solid fa-car-side"></i></div>
+        <span class="t-lbl">Cabs</span>
+      </div>
+      <div class="svc-tab">
+        <div class="t-ico"><i class="fa-solid fa-binoculars"></i></div>
+        <span class="t-lbl">Tours &amp;<br>Attractions</span>
+      </div>
+      <div class="svc-tab">
+        <div class="t-ico"><i class="fa-solid fa-passport"></i></div>
+        <span class="t-lbl">Visa</span>
+      </div>
+      <div class="svc-tab">
+        <span class="new-tag">new</span>
+        <div class="t-ico"><i class="fa-solid fa-ship"></i></div>
+        <span class="t-lbl">Cruise</span>
+      </div>
+      <div class="svc-tab">
+        <div class="t-ico"><i class="fa-solid fa-credit-card"></i></div>
+        <span class="t-lbl">Forex Card<br>&amp; Currency</span>
+      </div>
+      <div class="svc-tab">
+        <div class="t-ico"><i class="fa-solid fa-shield-halved"></i></div>
+        <span class="t-lbl">Travel<br>Insurance</span>
+      </div>
+    </div><!-- /svc-tabs -->
+
+    <!-- ── Booking Card ── -->
+    <div class="booking-wrap">
+      <!-- ── Card Inner ── -->
+      <div class="card-inner">
+
+      <!-- Myra row -->
+      <div class="myra-row">
+        <div class="myra-lbl">Try <i>myra</i><sup>beta</sup></div>
+        <div class="myra-bar">
+          <input type="text" placeholder='Try asking "Book me a flight from Bangalore to Delhi tomorrow morning"'>
+          <button class="myra-go"><i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+      </div>
+
+      <!-- Trip type -->
+      <div class="trip-row">
+        <div class="trip-radios">
+          <label><input type="radio" name="trip" value="one"> One Way</label>
+          <label class="sel"><input type="radio" name="trip" value="round" checked> Round Trip</label>
+          <label><input type="radio" name="trip" value="multi"> Multi City</label>
+        </div>
+        <a href="#" class="intl-txt">Book International and Domestic Flights</a>
+      </div>
+
+      <!-- Flight fields -->
+      <div class="flt-fields">
+        <!-- From -->
+        <div class="flt-cell from-cell" style="flex:1.3;">
+          <div class="fc-lbl">From</div>
+          <div class="fc-city">Delhi</div>
+          <div class="fc-code">DEL, Delhi Airport India</div>
+        </div>
+
+        <!-- Swap -->
+        <div class="flt-cell swap-cell" style="flex:0 0 44px;">
+          <button class="swap-btn"><i class="fa-solid fa-right-left"></i></button>
+        </div>
+
+        <!-- To -->
+        <div class="flt-cell" style="flex:1.4;">
+          <div class="fc-lbl">To</div>
+          <div class="fc-city">Bengaluru</div>
+          <div class="fc-code">BLR, Bengaluru International A...</div>
+        </div>
+
+        <!-- Departure -->
+        <div class="flt-cell">
+          <div class="fc-lbl">Departure <i class="fa-solid fa-chevron-down"></i></div>
+          <div class="fc-date"><span class="day-num">1</span><span class="month">Jul'26</span></div>
+          <div class="fc-weekday">Wednesday</div>
+        </div>
+
+        <!-- Return -->
+        <div class="flt-cell" style="position:relative;">
+          <button class="return-x"><i class="fa-solid fa-xmark"></i></button>
+          <div class="fc-lbl">Return <i class="fa-solid fa-chevron-down"></i></div>
+          <div class="fc-date"><span class="day-num">2</span><span class="month">Jul'26</span></div>
+          <div class="fc-weekday">Thursday</div>
+        </div>
+
+        <!-- Travellers -->
+        <div class="flt-cell">
+          <div class="fc-lbl">Travellers <i class="fa-solid fa-chevron-down"></i></div>
+          <div class="fc-pax">
+            <i class="fa-solid fa-user pax-ico"></i> 1
+            <i class="fa-solid fa-baby pax-small"></i> 0
+            <i class="fa-solid fa-baby-carriage pax-small"></i> 0
+          </div>
+        </div>
+
+        <!-- Cabin -->
+        <div class="flt-cell">
+          <div class="fc-lbl">Cabin Class <i class="fa-solid fa-chevron-down"></i></div>
+          <div class="fc-cabin">Economy/<br>Premium...</div>
+        </div>
+      </div>
+
+      <!-- Special Fares -->
+      <div class="sf-row">
+        <div class="sf-head">
+          <span>SPECIAL<br>FARES</span>
+        </div>
+        <div class="sf-items">
+          <div class="sf-item">
+            <div class="sfi-name" style="color:#555;">Regular</div>
+            <div class="sfi-sub">Regular fares</div>
+          </div>
+          <div class="sf-item active">
+            <div class="sfi-name">Student</div>
+            <div class="sfi-sub">Extra discounts/baggage</div>
+          </div>
+          <div class="sf-item">
+            <div class="sfi-name" style="color:#555;">Armed Forces</div>
+            <div class="sfi-sub">Up to ₹ 600 off</div>
+          </div>
+          <div class="sf-item">
+            <div class="sfi-name" style="color:#555;">Have a GST number? <span class="gst-new">new</span></div>
+            <div class="sfi-sub green">Lower cancellation charges</div>
+          </div>
+          <div class="sf-item">
+            <div class="sfi-name" style="color:#555;">Senior Citizen</div>
+            <div class="sfi-sub">Up to ₹ 600 off</div>
+          </div>
+          <div class="sf-item">
+            <div class="sfi-name" style="color:#555;">Doctor and Nurses</div>
+            <div class="sfi-sub">Up to ₹ 600 off</div>
+          </div>
+        </div>
+        <div class="sf-ask">Ask me anything</div>
+      </div>
+
+      <!-- Price Drop -->
+      <div class="pdrop-row">
+        <input type="checkbox" id="pdrop">
+        <label for="pdrop"><b>Add Price Drop Protection</b> &nbsp;If the price drops, we'll refund the difference.<a href="#">View Details</a></label>
+      </div>
+
+      <!-- Search -->
+      <div class="search-wrap">
+        <button class="search-btn">SEARCH</button>
+      </div>
+
+      </div><!-- /card-inner -->
+    </div><!-- /booking-wrap -->
+  </div><!-- /booking-outer -->
+</div><!-- /page-bg -->
+
+</body>
+</html>
